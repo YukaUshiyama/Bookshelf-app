@@ -32,6 +32,14 @@ class CreateNewUser implements CreatesNewUsers
                 Rule::unique(User::class),
             ],
             'password' => $this->passwordRules(),
+        ], [
+            'name.required' => '名前を入力してください。',
+            'name.max' => '名前は255字以内で入力してください。',
+            'email.required' => 'メールアドレスを入力してください。',
+            'email.email' => '正しいメールアドレス形式で入力してください。',
+            'email.max' => 'メールアドレスは255字以内で入力してください。',
+            'email.unique' => 'このメールアドレスは既に登録されています。',
+            'password.required' => 'パスワードを入力してください。',
         ])->validate();
 
         return User::create([
