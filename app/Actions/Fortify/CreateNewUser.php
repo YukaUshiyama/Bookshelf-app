@@ -40,6 +40,7 @@ class CreateNewUser implements CreatesNewUsers
             'email.max' => 'メールアドレスは255字以内で入力してください。',
             'email.unique' => 'このメールアドレスは既に登録されています。',
             'password.required' => 'パスワードを入力してください。',
+            'password.confirmed'=>'パスワードが一致しません。',
         ])->validate();
 
         return User::create([
