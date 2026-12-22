@@ -14,7 +14,7 @@ class Book extends Model
         'author',
         'isbncode',
         'publicationdate',
-        'explanatory',
+        'description',
         'image_url',
         'user_id',
     ];

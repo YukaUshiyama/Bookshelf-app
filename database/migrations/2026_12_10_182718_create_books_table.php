@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('author');
             $table->string('isbncode', 13)->unique();
             $table->date('publicationdate');
-            $table->string('explanatory')->nullable();
+            $table->string('description')->nullable();
             $table->text('image_url')->nullable();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
