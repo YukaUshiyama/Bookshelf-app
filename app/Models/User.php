@@ -46,10 +46,14 @@ class User extends Authenticatable
     ];
     public function reviews()
     {
-        return $this->hasMany(Review::class);
+    return $this->hasMany(Review::class);
     }
-    public function books()
+    public function favoriteBooks()
     {
-        return $this->belongsToMany(Book::class);
+    return $this->belongsToMany(Book::class, 'book_user');
+    }
+    public function likedReviews()
+    {
+    return $this->belongsToMany(Review::class, 'user_review');
     }
 }

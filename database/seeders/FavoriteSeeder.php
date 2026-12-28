@@ -14,7 +14,7 @@ class FavoriteSeeder extends Seeder
             $bookIds = $user->reviews()->pluck('book_id');
             $count = rand(3, 5);
             $favoriteBookIds = $bookIds->random($count);
-            $user->books()->syncWithoutDetaching($favoriteBookIds);
+            $user->favoriteBooks()->syncWithoutDetaching($favoriteBookIds);
         }
     }
 }
